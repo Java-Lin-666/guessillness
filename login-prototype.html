@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微信授权登录原型</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            background-color: #f5f5f5;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            width: 100%;
+            padding: 20px;
+        }
+        
+        .prototype-container {
+            width: 375px;
+            height: 667px;
+            background-color: #0A1128;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            margin-right: 40px;
+            margin-bottom: 20px;
+            flex-shrink: 0;
+            border: 8px solid #2D3047;
+        }
+        
+        .design-notes {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            background: linear-gradient(180deg, #0A1128 0%, #1C2541 100%);
+            padding: 50px 30px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hexagon-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            opacity: 0.1;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 L15 0 L45 0 L60 30 L45 60 L15 60 Z' fill='none' stroke='%2341EAD4' stroke-width='1'/%3E%3C/svg%3E");
+            background-size: 60px 60px;
+        }
+        
+        .brand-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+            z-index: 1;
+        }
+        
+        .logo {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #41EAD4 0%, #2185D5 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            box-shadow: 0 0 20px rgba(65, 234, 212, 0.5);
+            position: relative;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logo::before {
+            content: '';
+            position: absolute;
+            width: 110%;
+            height: 110%;
+            border-radius: 50%;
+            border: 2px dashed rgba(65, 234, 212, 0.5);
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .logo-icon {
+            font-size: 40px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .logo-icon::after {
+            content: '+';
+            position: absolute;
+            font-size: 24px;
+            top: -10px;
+            right: -15px;
+            color: #FF5A5F;
+        }
+        
+        .app-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        .app-slogan {
+            font-size: 14px;
+            color: #41EAD4;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .welcome-text {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .welcome-text::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #41EAD4, transparent);
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .login-area {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1;
+        }
+        
+        .wechat-btn {
+            width: 100%;
+            height: 55px;
+            background: linear-gradient(90deg, #41EAD4 0%, #2185D5 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 12px rgba(33, 133, 213, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .wechat-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .wechat-btn:hover::before {
+            left: 100%;
+        }
+        
+        .wechat-btn:hover, .wechat-btn:active {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(33, 133, 213, 0.5);
+        }
+        
+        .wechat-icon {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+        
+        .privacy-text {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            line-height: 1.6;
+        }
+        
+        .privacy-link {
+            color: #41EAD4;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .privacy-link:hover {
+            color: #FF5A5F;
+        }
+        
+        .decoration {
+            position: absolute;
+            z-index: 0;
+        }
+        
+        .circle-1 {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(65, 234, 212, 0.1) 0%, rgba(65, 234, 212, 0) 70%);
+            top: -50px;
+            right: -50px;
+        }
+        
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(33, 133, 213, 0.1) 0%, rgba(33, 133, 213, 0) 70%);
+            bottom: -100px;
+            left: -50px;
+        }
+        
+        .medical-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            opacity: 0.05;
+        }
+        
+        .medical-icon {
+            position: absolute;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .icon-1 { top: 15%; left: 10%; }
+        .icon-2 { top: 25%; left: 85%; }
+        .icon-3 { top: 60%; left: 15%; }
+        .icon-4 { top: 75%; left: 80%; }
+        .icon-5 { top: 40%; left: 50%; }
+        
+        .bottom-area {
+            width: 100%;
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .version-text {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            position: relative;
+        }
+        
+        .version-text::before, .version-text::after {
+            content: '•';
+            margin: 0 8px;
+            color: #41EAD4;
+        }
+        
+        .health-bar {
+            width: 80%;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin: 0 auto 10px;
+            overflow: hidden;
+        }
+        
+        .health-bar-fill {
+            height: 100%;
+            width: 75%;
+            background: linear-gradient(90deg, #FF5A5F 0%, #FF9E80 100%);
+            border-radius: 3px;
+        }
+        
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #333;
+        }
+        
+        .note-section {
+            margin-bottom: 24px;
+        }
+        
+        .note-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2185D5;
+        }
+        
+        .note-content {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 12px;
+        }
+        
+        .color-swatch {
+            display: flex;
+            margin-bottom: 16px;
+        }
+        
+        .color-item {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            margin-right: 8px;
+            position: relative;
+        }
+        
+        .color-item::after {
+            content: attr(data-color);
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            font-size: 10px;
+            color: #999;
+        }
+        
+        .primary-1 {
+            background-color: #41EAD4;
+        }
+        
+        .primary-2 {
+            background-color: #2185D5;
+        }
+        
+        .background {
+            background-color: #0A1128;
+        }
+        
+        .accent {
+            background-color: #FF5A5F;
+        }
+        
+        .text-primary {
+            background-color: #FFFFFF;
+            border: 1px solid #eee;
+        }
+        
+        /* 弹窗样式 */
+        .modal {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 17, 40, 0.8);
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        
+        .modal-content {
+            width: 85%;
+            background-color: #1C2541;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid rgba(65, 234, 212, 0.3);
+            box-shadow: 0 0 30px rgba(65, 234, 212, 0.2);
+            position: relative;
+        }
+        
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 1px solid rgba(65, 234, 212, 0.2);
+            border-radius: 20px;
+            z-index: -1;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .modal-title::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #41EAD4, transparent);
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .modal-text {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+        
+        .modal-btn {
+            background: linear-gradient(90deg, #41EAD4 0%, #2185D5 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 30px;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(33, 133, 213, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(33, 133, 213, 0.5);
+        }
+        
+        .modal-decoration {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(65, 234, 212, 0.1);
+            border-radius: 8px;
+            transform: rotate(45deg);
+        }
+        
+        .modal-dec-1 {
+            top: -10px;
+            left: -10px;
+        }
+        
+        .modal-dec-2 {
+            bottom: -10px;
+            right: -10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .prototype-container {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 原型设计部分 -->
+        <div class="prototype-container">
+            <div class="decoration circle-1"></div>
+            <div class="decoration circle-2"></div>
+            <div class="hexagon-bg"></div>
+            
+            <div class="medical-icons">
+                <div class="medical-icon icon-1">⚕</div>
+                <div class="medical-icon icon-2">💊</div>
+                <div class="medical-icon icon-3">🧬</div>
+                <div class="medical-icon icon-4">🩺</div>
+                <div class="medical-icon icon-5">🔬</div>
+            </div>
+            
+            <div class="login-container">
+                <div class="brand-area">
+                    <div class="logo">
+                        <span class="logo-icon">猜</span>
+                    </div>
+                    <div class="app-name">猜病大师</div>
+                    <div class="app-slogan">医学探索·游戏体验</div>
+                </div>
+                
+                <div class="login-area">
+                    <div class="welcome-text">开始你的诊断冒险</div>
+                    <div class="health-bar">
+                        <div class="health-bar-fill"></div>
+                    </div>
+                    <div class="wechat-btn" id="wechatLoginBtn">
+                        <span class="wechat-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13.9347 7.71799C14.0147 7.71799 14.0947 7.71999 14.1747 7.72399C13.8347 4.66799 10.9047 2.28799 7.35474 2.28799C3.48874 2.28799 0.354736 4.95799 0.354736 8.27799C0.354736 10.108 1.32074 11.748 2.82874 12.8C2.98474 12.916 3.06474 13.112 3.01674 13.304L2.76474 14.432C2.69274 14.688 2.91674 14.912 3.17274 14.84L4.86474 14.336C5.01674 14.292 5.17674 14.308 5.31674 14.376C5.97674 14.688 6.70074 14.872 7.46474 14.92C7.33674 14.436 7.26874 13.928 7.26874 13.408C7.26874 10.264 10.2347 7.71799 13.9347 7.71799Z" fill="white"/>
+                                <path d="M19.6447 13.408C19.6447 10.656 16.6607 8.43999 13.0007 8.43999C9.34066 8.43999 6.35666 10.656 6.35666 13.408C6.35666 16.16 9.34066 18.376 13.0007 18.376C13.7647 18.376 14.4887 18.272 15.1607 18.08C15.3007 18.04 15.4607 18.048 15.6127 18.096L17.3047 18.6C17.5607 18.672 17.7847 18.448 17.7127 18.192L17.4607 17.064C17.4127 16.872 17.4927 16.676 17.6487 16.56C19.1567 15.508 19.6447 14.5 19.6447 13.408Z" fill="white"/>
+                            </svg>
+                        </span>
+                        微信一键登录
+                    </div>
+                    <p class="privacy-text">
+                        登录即表示您同意<a href="#" class="privacy-link">《用户协议》</a>和<a href="#" class="privacy-link">《隐私政策》</a>
+                    </p>
+                </div>
+                
+                <div class="bottom-area">
+                    <p class="version-text">v1.0.0</p>
+                </div>
+            </div>
+            
+            <!-- 微信授权弹窗 -->
+            <div class="modal" id="wechatModal">
+                <div class="modal-content">
+                    <div class="modal-decoration modal-dec-1"></div>
+                    <div class="modal-decoration modal-dec-2"></div>
+                    <div class="modal-title">微信授权</div>
+                    <p class="modal-text">请确认是否授权猜病大师获取您的微信头像和昵称？</p>
+                    <button class="modal-btn" id="confirmBtn">确认授权</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 设计说明部分 -->
+        <div class="design-notes">
+            <h2>设计说明</h2>
+            
+            <div class="note-section">
+                <div class="note-title">整体设计理念</div>
+                <p class="note-content">
+                    融合游戏风格与医学元素，创造沉浸式体验。采用深色背景搭配霓虹色调，营造科技感和游戏氛围，同时通过医学符号和健康条等元素体现医疗主题，让用户在登录阶段就感受到应用的独特定位。
+                </p>
+            </div>
+            
+            <div class="note-section">
+                <div class="note-title">色彩方案</div>
+                <div class="color-swatch">
+                    <div class="color-item primary-1" data-color="#41EAD4"></div>
+                    <div class="color-item primary-2" data-color="#2185D5"></div>
+                    <div class="color-item background" data-color="#0A1128"></div>
+                    <div class="color-item accent" data-color="#FF5A5F"></div>
+                </div>
+                <p class="note-content">
+                    主色调采用青色(#41EAD4)和蓝色(#2185D5)渐变，象征医疗科技感；深蓝色背景(#0A1128)营造沉浸感和游戏氛围；红色(#FF5A5F)作为点缀色增加视觉层次，同时暗示医疗急救的关联性。
+                </p>
+            </div>
+            
+            <div class="note-section">
+                <div class="note-title">游戏元素设计</div>
+                <p class="note-content">
+                    1. 健康条(Health Bar)：模拟游戏中的生命值显示，增强游戏感。<br>
+                    2. 六边形背景图案：借鉴策略游戏常用的六边形网格，暗示分析与决策。<br>
+                    3. 发光效果与动画：按钮和logo的光效设计，增强交互感和科技感。<br>
+                    4. "开始你的诊断冒险"：将医疗诊断过程游戏化，定位为一场冒险。
+                </p>
+            </div>
+            
+            <div class="note-section">
+                <div class="note-title">医学元素融合</div>
+                <p class="note-content">
+                    1. 医疗符号背景：使用⚕、💊、🧬等医学符号作为装饰元素。<br>
+                    2. Logo设计：主体"猜"字旁加"+"号，暗示医疗十字标志。<br>
+                    3. 应用名称"猜病大师"：强调医学诊断与游戏挑战的结合。<br>
+                    4. 颜色选择：青色和蓝色常见于医疗应用，增强专业可信度。
+                </p>
+            </div>
+            
+            <div class="note-section">
+                <div class="note-title">交互设计</div>
+                <p class="note-content">
+                    1. 登录按钮添加光效动画，模拟游戏中技能按钮的视觉效果。<br>
+                    2. 弹窗设计采用游戏对话框风格，带有装饰元素和特殊边框。<br>
+                    3. Logo添加旋转动画，增强页面活力，减少静态感。<br>
+                    4. 按钮悬停效果提供即时反馈，增强游戏化体验。
+                </p>
+            </div>
+            
+            <div class="note-section">
+                <div class="note-title">布局设计</div>
+                <p class="note-content">
+                    保持垂直三分结构，但增加了更多装饰元素和背景层次。品牌区更加突出，
+                    登录区域添加了健康条元素增强游戏感，整体视觉更加丰富但不失重点。
+                    弹窗设计也更加符合游戏风格，增强沉浸式体验。
+                </p>
+            </div>
+            
+            <div class="note-section">
+                <div class="note-title">用户体验考量</div>
+                <p class="note-content">
+                    1. 游戏化设计增强用户参与感，让简单的登录过程更有趣味性。<br>
+                    2. 保持操作简单明了，游戏元素不影响核心功能使用。<br>
+                    3. 医学元素的加入让用户明确应用定位，建立专业信任感。<br>
+                    4. 动画和交互效果提供及时反馈，增强用户体验。
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 微信登录按钮点击事件
+        document.getElementById('wechatLoginBtn').addEventListener('click', function() {
+            document.getElementById('wechatModal').style.display = 'flex';
+        });
+        
+        // 确认授权按钮点击事件
+        document.getElementById('confirmBtn').addEventListener('click', function() {
+            document.getElementById('wechatModal').style.display = 'none';
+            alert('授权成功！即将进入应用...');
+        });
+    </script>
+</body>
+</html> 
