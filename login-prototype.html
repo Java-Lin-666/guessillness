@@ -32,15 +32,15 @@
         .prototype-container {
             width: 375px;
             height: 667px;
-            background-color: #0A1128;
+            background-color: #F4F9FF;
             border-radius: 30px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             position: relative;
             margin-right: 40px;
             margin-bottom: 20px;
             flex-shrink: 0;
-            border: 8px solid #2D3047;
+            border: 8px solid #E0EAFC;
         }
         
         .design-notes {
@@ -58,7 +58,7 @@
             align-items: center;
             justify-content: space-between;
             height: 100%;
-            background: linear-gradient(180deg, #0A1128 0%, #1C2541 100%);
+            background: linear-gradient(180deg, #E0EAFC 0%, #F4F9FF 100%);
             padding: 50px 30px 40px;
             position: relative;
             overflow: hidden;
@@ -72,7 +72,7 @@
             left: 0;
             z-index: 0;
             opacity: 0.1;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 L15 0 L45 0 L60 30 L45 60 L15 60 Z' fill='none' stroke='%2341EAD4' stroke-width='1'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 L15 0 L45 0 L60 30 L45 60 L15 60 Z' fill='none' stroke='%234F6EF7' stroke-width='1'/%3E%3C/svg%3E");
             background-size: 60px 60px;
         }
         
@@ -87,15 +87,15 @@
         .logo {
             width: 90px;
             height: 90px;
-            background: linear-gradient(135deg, #41EAD4 0%, #2185D5 100%);
+            background: linear-gradient(135deg, #4F6EF7 0%, #1E88E5 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 16px;
-            box-shadow: 0 0 20px rgba(65, 234, 212, 0.5);
+            box-shadow: 0 0 20px rgba(79, 110, 247, 0.3);
             position: relative;
-            border: 3px solid rgba(255, 255, 255, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.8);
         }
         
         .logo::before {
@@ -104,7 +104,7 @@
             width: 110%;
             height: 110%;
             border-radius: 50%;
-            border: 2px dashed rgba(65, 234, 212, 0.5);
+            border: 2px dashed rgba(79, 110, 247, 0.3);
             animation: rotate 10s linear infinite;
         }
         
@@ -116,7 +116,7 @@
         .logo-icon {
             font-size: 40px;
             color: white;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
             position: relative;
         }
         
@@ -126,21 +126,21 @@
             font-size: 24px;
             top: -10px;
             right: -15px;
-            color: #FF5A5F;
+            color: #FF6B6B;
         }
         
         .app-name {
             font-size: 28px;
             font-weight: 700;
             margin-bottom: 8px;
-            color: white;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            color: #2C3E50;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             letter-spacing: 1px;
         }
         
         .app-slogan {
             font-size: 14px;
-            color: #41EAD4;
+            color: #4F6EF7;
             text-align: center;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -150,8 +150,8 @@
             font-size: 24px;
             font-weight: 700;
             margin-bottom: 12px;
-            color: white;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            color: #2C3E50;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             position: relative;
             z-index: 1;
             text-align: center;
@@ -162,7 +162,7 @@
             position: absolute;
             width: 40px;
             height: 3px;
-            background: linear-gradient(90deg, transparent, #41EAD4, transparent);
+            background: linear-gradient(90deg, transparent, #4F6EF7, transparent);
             bottom: -8px;
             left: 50%;
             transform: translateX(-50%);
@@ -179,7 +179,7 @@
         .wechat-btn {
             width: 100%;
             height: 55px;
-            background: linear-gradient(90deg, #41EAD4 0%, #2185D5 100%);
+            background: linear-gradient(90deg, #4F6EF7 0%, #1E88E5 100%);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -188,12 +188,12 @@
             font-size: 16px;
             font-weight: 600;
             margin-bottom: 16px;
-            box-shadow: 0 6px 12px rgba(33, 133, 213, 0.4);
+            box-shadow: 0 6px 12px rgba(79, 110, 247, 0.2);
             cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
         }
         
         .wechat-btn::before {
@@ -213,7 +213,7 @@
         
         .wechat-btn:hover, .wechat-btn:active {
             transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(33, 133, 213, 0.5);
+            box-shadow: 0 8px 16px rgba(79, 110, 247, 0.3);
         }
         
         .wechat-icon {
@@ -223,19 +223,19 @@
         
         .privacy-text {
             font-size: 12px;
-            color: rgba(255, 255, 255, 0.6);
+            color: #7F8C8D;
             text-align: center;
             line-height: 1.6;
         }
         
         .privacy-link {
-            color: #41EAD4;
+            color: #4F6EF7;
             text-decoration: none;
             transition: color 0.3s;
         }
         
         .privacy-link:hover {
-            color: #FF5A5F;
+            color: #FF6B6B;
         }
         
         .decoration {
@@ -247,7 +247,7 @@
             width: 150px;
             height: 150px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(65, 234, 212, 0.1) 0%, rgba(65, 234, 212, 0) 70%);
+            background: radial-gradient(circle, rgba(79, 110, 247, 0.1) 0%, rgba(79, 110, 247, 0) 70%);
             top: -50px;
             right: -50px;
         }
@@ -256,7 +256,7 @@
             width: 200px;
             height: 200px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(33, 133, 213, 0.1) 0%, rgba(33, 133, 213, 0) 70%);
+            background: radial-gradient(circle, rgba(30, 136, 229, 0.1) 0%, rgba(30, 136, 229, 0) 70%);
             bottom: -100px;
             left: -50px;
         }
@@ -268,12 +268,12 @@
             top: 0;
             left: 0;
             z-index: 0;
-            opacity: 0.05;
+            opacity: 0.1;
         }
         
         .medical-icon {
             position: absolute;
-            color: white;
+            color: #4F6EF7;
             font-size: 20px;
         }
         
@@ -291,30 +291,59 @@
         
         .version-text {
             font-size: 12px;
-            color: rgba(255, 255, 255, 0.4);
+            color: #95A5A6;
             position: relative;
         }
         
         .version-text::before, .version-text::after {
             content: '•';
             margin: 0 8px;
-            color: #41EAD4;
+            color: #4F6EF7;
         }
         
         .health-bar {
             width: 80%;
-            height: 6px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
-            margin: 0 auto 10px;
+            height: 8px;
+            background-color: rgba(236, 240, 241, 0.8);
+            border-radius: 4px;
+            margin: 0 auto 16px;
             overflow: hidden;
+            border: 1px solid rgba(79, 110, 247, 0.2);
         }
         
         .health-bar-fill {
             height: 100%;
             width: 75%;
-            background: linear-gradient(90deg, #FF5A5F 0%, #FF9E80 100%);
+            background: linear-gradient(90deg, #FF6B6B 0%, #FFA07A 100%);
             border-radius: 3px;
+        }
+        
+        .game-stats {
+            display: flex;
+            width: 80%;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: #7F8C8D;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .stat-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2C3E50;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         
         h2 {
@@ -332,7 +361,7 @@
             font-size: 16px;
             font-weight: 600;
             margin-bottom: 8px;
-            color: #2185D5;
+            color: #4F6EF7;
         }
         
         .note-content {
@@ -365,24 +394,23 @@
         }
         
         .primary-1 {
-            background-color: #41EAD4;
+            background-color: #4F6EF7;
         }
         
         .primary-2 {
-            background-color: #2185D5;
+            background-color: #1E88E5;
         }
         
         .background {
-            background-color: #0A1128;
+            background-color: #F4F9FF;
         }
         
         .accent {
-            background-color: #FF5A5F;
+            background-color: #FF6B6B;
         }
         
         .text-primary {
-            background-color: #FFFFFF;
-            border: 1px solid #eee;
+            background-color: #2C3E50;
         }
         
         /* 弹窗样式 */
@@ -393,20 +421,21 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(10, 17, 40, 0.8);
+            background-color: rgba(236, 240, 241, 0.9);
             align-items: center;
             justify-content: center;
             z-index: 10;
+            backdrop-filter: blur(5px);
         }
         
         .modal-content {
             width: 85%;
-            background-color: #1C2541;
+            background-color: white;
             border-radius: 16px;
             padding: 24px;
             text-align: center;
-            border: 1px solid rgba(65, 234, 212, 0.3);
-            box-shadow: 0 0 30px rgba(65, 234, 212, 0.2);
+            border: 1px solid rgba(79, 110, 247, 0.2);
+            box-shadow: 0 10px 30px rgba(79, 110, 247, 0.2);
             position: relative;
         }
         
@@ -417,7 +446,7 @@
             left: -5px;
             right: -5px;
             bottom: -5px;
-            border: 1px solid rgba(65, 234, 212, 0.2);
+            border: 1px solid rgba(79, 110, 247, 0.1);
             border-radius: 20px;
             z-index: -1;
         }
@@ -426,7 +455,7 @@
             font-size: 18px;
             font-weight: 600;
             margin-bottom: 16px;
-            color: white;
+            color: #2C3E50;
             position: relative;
             display: inline-block;
         }
@@ -436,7 +465,7 @@
             position: absolute;
             width: 30px;
             height: 2px;
-            background: linear-gradient(90deg, transparent, #41EAD4, transparent);
+            background: linear-gradient(90deg, transparent, #4F6EF7, transparent);
             bottom: -6px;
             left: 50%;
             transform: translateX(-50%);
@@ -444,32 +473,32 @@
         
         .modal-text {
             font-size: 14px;
-            color: rgba(255, 255, 255, 0.7);
+            color: #7F8C8D;
             margin-bottom: 20px;
         }
         
         .modal-btn {
-            background: linear-gradient(90deg, #41EAD4 0%, #2185D5 100%);
+            background: linear-gradient(90deg, #4F6EF7 0%, #1E88E5 100%);
             color: white;
             border: none;
             border-radius: 20px;
             padding: 10px 30px;
             font-size: 14px;
             cursor: pointer;
-            box-shadow: 0 4px 8px rgba(33, 133, 213, 0.4);
+            box-shadow: 0 4px 8px rgba(79, 110, 247, 0.2);
             transition: all 0.3s;
         }
         
         .modal-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(33, 133, 213, 0.5);
+            box-shadow: 0 6px 12px rgba(79, 110, 247, 0.3);
         }
         
         .modal-decoration {
             position: absolute;
             width: 40px;
             height: 40px;
-            background-color: rgba(65, 234, 212, 0.1);
+            background-color: rgba(79, 110, 247, 0.1);
             border-radius: 8px;
             transform: rotate(45deg);
         }
@@ -522,6 +551,20 @@
                 
                 <div class="login-area">
                     <div class="welcome-text">开始你的诊断冒险</div>
+                    <div class="game-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">诊断次数</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">新手</div>
+                            <div class="stat-label">医师等级</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">经验值</div>
+                        </div>
+                    </div>
                     <div class="health-bar">
                         <div class="health-bar-fill"></div>
                     </div>
@@ -563,20 +606,20 @@
             <div class="note-section">
                 <div class="note-title">整体设计理念</div>
                 <p class="note-content">
-                    融合游戏风格与医学元素，创造沉浸式体验。采用深色背景搭配霓虹色调，营造科技感和游戏氛围，同时通过医学符号和健康条等元素体现医疗主题，让用户在登录阶段就感受到应用的独特定位。
+                    采用明亮舒适的蓝色调为主色，融合游戏风格与医学元素，创造轻松愉悦的用户体验。明亮的背景色减轻视觉疲劳，同时通过游戏化元素（如健康条、统计数据）和医学符号，保持应用的专业性与趣味性平衡。
                 </p>
             </div>
             
             <div class="note-section">
                 <div class="note-title">色彩方案</div>
                 <div class="color-swatch">
-                    <div class="color-item primary-1" data-color="#41EAD4"></div>
-                    <div class="color-item primary-2" data-color="#2185D5"></div>
-                    <div class="color-item background" data-color="#0A1128"></div>
-                    <div class="color-item accent" data-color="#FF5A5F"></div>
+                    <div class="color-item primary-1" data-color="#4F6EF7"></div>
+                    <div class="color-item primary-2" data-color="#1E88E5"></div>
+                    <div class="color-item background" data-color="#F4F9FF"></div>
+                    <div class="color-item accent" data-color="#FF6B6B"></div>
                 </div>
                 <p class="note-content">
-                    主色调采用青色(#41EAD4)和蓝色(#2185D5)渐变，象征医疗科技感；深蓝色背景(#0A1128)营造沉浸感和游戏氛围；红色(#FF5A5F)作为点缀色增加视觉层次，同时暗示医疗急救的关联性。
+                    主色调采用明亮的蓝色系(#4F6EF7, #1E88E5)，既符合医疗应用的专业感，又能营造科技感；浅蓝背景(#F4F9FF)提供舒适的视觉体验；珊瑚红色(#FF6B6B)作为点缀色增加视觉层次和活力，同时暗示医疗急救的关联性。
                 </p>
             </div>
             
@@ -584,19 +627,19 @@
                 <div class="note-title">游戏元素设计</div>
                 <p class="note-content">
                     1. 健康条(Health Bar)：模拟游戏中的生命值显示，增强游戏感。<br>
-                    2. 六边形背景图案：借鉴策略游戏常用的六边形网格，暗示分析与决策。<br>
-                    3. 发光效果与动画：按钮和logo的光效设计，增强交互感和科技感。<br>
-                    4. "开始你的诊断冒险"：将医疗诊断过程游戏化，定位为一场冒险。
+                    2. 游戏统计数据：展示诊断次数、医师等级和经验值，强化RPG游戏体验。<br>
+                    3. 六边形背景图案：借鉴策略游戏常用的六边形网格，暗示分析与决策。<br>
+                    4. 发光效果与动画：按钮和logo的光效设计，增强交互感和科技感。
                 </p>
             </div>
             
             <div class="note-section">
                 <div class="note-title">医学元素融合</div>
                 <p class="note-content">
-                    1. 医疗符号背景：使用⚕、💊、🧬等医学符号作为装饰元素。<br>
+                    1. 医疗符号背景：使用⚕、💊、🧬等医学符号作为装饰元素，增强专业感。<br>
                     2. Logo设计：主体"猜"字旁加"+"号，暗示医疗十字标志。<br>
                     3. 应用名称"猜病大师"：强调医学诊断与游戏挑战的结合。<br>
-                    4. 颜色选择：青色和蓝色常见于医疗应用，增强专业可信度。
+                    4. 颜色选择：蓝色系常见于医疗应用，增强专业可信度。
                 </p>
             </div>
             
@@ -613,8 +656,8 @@
             <div class="note-section">
                 <div class="note-title">布局设计</div>
                 <p class="note-content">
-                    保持垂直三分结构，但增加了更多装饰元素和背景层次。品牌区更加突出，
-                    登录区域添加了健康条元素增强游戏感，整体视觉更加丰富但不失重点。
+                    保持垂直三分结构，但增加了游戏统计数据区域，强化游戏化体验。品牌区更加突出，
+                    登录区域添加了健康条和游戏数据元素增强游戏感，整体视觉更加丰富但不失重点。
                     弹窗设计也更加符合游戏风格，增强沉浸式体验。
                 </p>
             </div>
@@ -622,10 +665,10 @@
             <div class="note-section">
                 <div class="note-title">用户体验考量</div>
                 <p class="note-content">
-                    1. 游戏化设计增强用户参与感，让简单的登录过程更有趣味性。<br>
-                    2. 保持操作简单明了，游戏元素不影响核心功能使用。<br>
-                    3. 医学元素的加入让用户明确应用定位，建立专业信任感。<br>
-                    4. 动画和交互效果提供及时反馈，增强用户体验。
+                    1. 明亮舒适的配色减轻视觉疲劳，提供更友好的用户体验。<br>
+                    2. 游戏化设计增强用户参与感，让简单的登录过程更有趣味性。<br>
+                    3. 保持操作简单明了，游戏元素不影响核心功能使用。<br>
+                    4. 医学元素的加入让用户明确应用定位，建立专业信任感。
                 </p>
             </div>
         </div>

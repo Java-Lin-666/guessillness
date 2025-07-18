@@ -1,71 +1,44 @@
 <template>
-  <view class="login-container">
+  <view class="game-start-container">
     <!-- 背景装饰元素 -->
     <view class="decoration circle-1"></view>
     <view class="decoration circle-2"></view>
     <view class="hexagon-bg"></view>
     
-    <!-- 医学图标背景 -->
     <view class="medical-icons">
-      <text class="medical-icon icon-1">⚕</text>
-      <text class="medical-icon icon-2">💊</text>
-      <text class="medical-icon icon-3">🧬</text>
-      <text class="medical-icon icon-4">🩺</text>
-      <text class="medical-icon icon-5">🔬</text>
+      <view class="medical-icon icon-1">⚕</view>
+      <view class="medical-icon icon-2">💊</view>
+      <view class="medical-icon icon-3">🧬</view>
+      <view class="medical-icon icon-4">🩺</view>
+      <view class="medical-icon icon-5">🔬</view>
     </view>
     
-    <view class="login-content">
-      <!-- 品牌区域 -->
+    <!-- 内容区域 -->
+    <view class="content-wrapper">
+      <!-- 标题区域 -->
       <view class="brand-area">
         <view class="logo">
           <text class="logo-icon">猜</text>
         </view>
-        <view class="app-name">猜病大师</view>
-        <view class="app-slogan">医学探索·游戏体验</view>
+        <text class="app-name">Dr.Me</text>
+        <text class="app-slogan">医学探索·游戏体验</text>
       </view>
       
-      <!-- 登录区域 -->
-      <view class="login-area">
-        <view class="welcome-text">开始你的诊断冒险</view>
-        
-        <!-- 游戏统计数据 -->
-        <view class="game-stats">
-          <view class="stat-item">
-            <view class="stat-value">0</view>
-            <view class="stat-label">诊断次数</view>
-          </view>
-          <view class="stat-item">
-            <view class="stat-value">新手</view>
-            <view class="stat-label">医师等级</view>
-          </view>
-          <view class="stat-item">
-            <view class="stat-value">0</view>
-            <view class="stat-label">经验值</view>
-          </view>
-        </view>
-        
-        <!-- 健康条 -->
-        <view class="health-bar">
-          <view class="health-bar-fill"></view>
-        </view>
-        
-        <!-- 微信登录按钮 -->
-        <button class="wechat-btn" open-type="getUserInfo" @getuserinfo="getUserInfo">
-          <text class="wechat-icon">
-            <text class="iconfont icon-wechat"></text>
-          </text>
-          微信一键登录
+      <!-- 按钮区域 -->
+      <view class="button-area">
+        <button class="primary-btn start-btn" @tap="startGame">
+          开始游戏
         </button>
         
-        <view class="privacy-text">
-          登录即表示您同意<text class="privacy-link" @tap="openPrivacy('user')">《用户协议》</text>和<text class="privacy-link" @tap="openPrivacy('privacy')">《隐私政策》</text>
-        </view>
+        <button class="secondary-btn history-btn" @tap="viewHistory">
+          问诊历史
+        </button>
       </view>
-      
-      <!-- 底部区域 -->
-      <view class="bottom-area">
-        <text class="version-text">v1.0.0</text>
-      </view>
+    </view>
+    
+    <!-- 底部区域 -->
+    <view class="bottom-area">
+      <text class="version-text">v1.0.0</text>
     </view>
   </view>
 </template>
@@ -74,111 +47,36 @@
 export default {
   data() {
     return {
-      title: '猜病大师',
+      title: 'Dr.Me',
     }
   },
   onLoad() {
     // 检查用户是否已登录
     this.checkLoginStatus();
-    
-    // 获取微信环境信息
-    this.getSystemInfo();
   },
   methods: {
-    // 获取用户信息
-    getUserInfo(e) {
-      if (e.detail.userInfo) {
-        // 用户同意授权
-        console.log('用户信息:', e.detail.userInfo);
-        
-        // 调用微信登录
-        this.wxLogin();
-      } else {
-        // 用户拒绝授权
-        uni.showToast({
-          title: '您拒绝了授权，无法使用该功能',
-          icon: 'none'
+    // 检查登录状态
+    checkLoginStatus() {
+      const isLogin = uni.getStorageSync('isLogin');
+      if (!isLogin) {
+        // 未登录，跳转到登录页
+        uni.navigateTo({
+          url: '/pages/login/login'
         });
       }
     },
     
-    // 微信登录
-    wxLogin() {
-      uni.showLoading({
-        title: '登录中...'
-      });
-      
-      // 调用微信登录接口
-      uni.login({
-        provider: 'weixin',
-        success: (loginRes) => {
-          console.log('微信登录成功:', loginRes);
-          
-          // 获取到code后，可以发送给后端换取用户信息
-          const code = loginRes.code;
-          
-          // TODO: 这里需要调用后端接口，传入code获取用户信息
-          // 模拟登录成功
-          setTimeout(() => {
-            uni.hideLoading();
-            uni.showToast({
-              title: '登录成功',
-              icon: 'success'
-            });
-            
-            // 存储登录状态
-            uni.setStorageSync('isLogin', true);
-            
-            // 跳转到首页或其他页面
-            // uni.switchTab({
-            //   url: '/pages/home/home'
-            // });
-          }, 1000);
-        },
-        fail: (err) => {
-          console.error('微信登录失败:', err);
-          uni.hideLoading();
-          uni.showToast({
-            title: '登录失败，请重试',
-            icon: 'none'
-          });
-        }
+    // 开始游戏
+    startGame() {
+      uni.navigateTo({
+        url: '/pages/game/game'
       });
     },
     
-    // 检查登录状态
-    checkLoginStatus() {
-      const isLogin = uni.getStorageSync('isLogin');
-      if (isLogin) {
-        // 已登录，可以跳转到首页
-        // uni.switchTab({
-        //   url: '/pages/home/home'
-        // });
-      }
-    },
-    
-    // 获取系统信息
-    getSystemInfo() {
-      uni.getSystemInfo({
-        success: (res) => {
-          console.log('系统信息:', res);
-          // 可以根据不同平台做适配
-        }
-      });
-    },
-    
-    // 打开隐私协议
-    openPrivacy(type) {
-      const title = type === 'user' ? '用户协议' : '隐私政策';
-      // 跳转到协议页面
-      // uni.navigateTo({
-      //   url: `/pages/privacy/privacy?type=${type}&title=${title}`
-      // });
-      
-      // 暂时使用提示
-      uni.showToast({
-        title: `查看${title}`,
-        icon: 'none'
+    // 查看问诊历史
+    viewHistory() {
+      uni.navigateTo({
+        url: '/pages/history/history'
       });
     }
   }
@@ -187,7 +85,7 @@ export default {
 
 <style>
 /* 整体容器 */
-.login-container {
+.game-start-container {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -196,6 +94,7 @@ export default {
   height: 100vh;
   background: linear-gradient(180deg, #E0EAFC 0%, #F4F9FF 100%);
   overflow: hidden;
+  padding: 50rpx 30rpx 40rpx;
 }
 
 /* 背景装饰 */
@@ -217,23 +116,24 @@ export default {
 }
 
 .circle-1 {
-  width: 150px;
-  height: 150px;
+  width: 300rpx;
+  height: 300rpx;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(79, 110, 247, 0.1) 0%, rgba(79, 110, 247, 0) 70%);
-  top: -50px;
-  right: -50px;
+  top: -100rpx;
+  right: -100rpx;
 }
 
 .circle-2 {
-  width: 200px;
-  height: 200px;
+  width: 400rpx;
+  height: 400rpx;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(30, 136, 229, 0.1) 0%, rgba(30, 136, 229, 0) 70%);
-  bottom: -100px;
-  left: -50px;
+  bottom: -200rpx;
+  left: -100rpx;
 }
 
+/* 医学图标背景 */
 .medical-icons {
   position: absolute;
   width: 100%;
@@ -256,18 +156,21 @@ export default {
 .icon-4 { top: 75%; left: 80%; }
 .icon-5 { top: 40%; left: 50%; }
 
-/* 登录内容 */
-.login-content {
+/* 内容区域 */
+.content-wrapper {
   position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 600rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  height: 100%;
-  padding: 100rpx 60rpx 80rpx;
-  box-sizing: border-box;
-  z-index: 1;
+  justify-content: center;
+  border-radius: 30rpx;
+  padding: 60rpx 40rpx;
+  background-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 20rpx 60rpx rgba(79, 110, 247, 0.2);
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
 }
 
 /* 品牌区域 */
@@ -276,6 +179,7 @@ export default {
   flex-direction: column;
   align-items: center;
   margin-bottom: 60rpx;
+  z-index: 1;
 }
 
 .logo {
@@ -340,85 +244,16 @@ export default {
   letter-spacing: 4rpx;
 }
 
-/* 登录区域 */
-.login-area {
+/* 按钮区域 */
+.button-area {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  z-index: 1;
 }
 
-.welcome-text {
-  font-size: 48rpx;
-  font-weight: 700;
-  margin-bottom: 24rpx;
-  color: #2C3E50;
-  text-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1);
-  position: relative;
-  text-align: center;
-}
-
-.welcome-text::after {
-  content: '';
-  position: absolute;
-  width: 80rpx;
-  height: 6rpx;
-  background: linear-gradient(90deg, transparent, #4F6EF7, transparent);
-  bottom: -16rpx;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* 游戏统计数据 */
-.game-stats {
-  display: flex;
-  width: 80%;
-  justify-content: space-between;
-  margin-bottom: 40rpx;
-  margin-top: 20rpx;
-  font-size: 24rpx;
-  color: #7F8C8D;
-}
-
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.stat-value {
-  font-size: 32rpx;
-  font-weight: 700;
-  color: #2C3E50;
-  margin-bottom: 8rpx;
-}
-
-.stat-label {
-  font-size: 20rpx;
-  text-transform: uppercase;
-  letter-spacing: 2rpx;
-}
-
-/* 健康条 */
-.health-bar {
-  width: 80%;
-  height: 16rpx;
-  background-color: rgba(236, 240, 241, 0.8);
-  border-radius: 8rpx;
-  margin: 0 auto 32rpx;
-  overflow: hidden;
-  border: 2rpx solid rgba(79, 110, 247, 0.2);
-}
-
-.health-bar-fill {
-  height: 100%;
-  width: 75%;
-  background: linear-gradient(90deg, #FF6B6B 0%, #FFA07A 100%);
-  border-radius: 6rpx;
-}
-
-/* 微信登录按钮 */
-.wechat-btn {
+.primary-btn {
   width: 100%;
   height: 110rpx;
   background: linear-gradient(90deg, #4F6EF7 0%, #1E88E5 100%);
@@ -431,12 +266,14 @@ export default {
   font-weight: 600;
   margin-bottom: 32rpx;
   box-shadow: 0 12rpx 24rpx rgba(79, 110, 247, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
   border: 2rpx solid rgba(255, 255, 255, 0.5);
 }
 
-.wechat-btn::before {
+.primary-btn::before {
   content: '';
   position: absolute;
   top: 0;
@@ -447,32 +284,43 @@ export default {
   transition: 0.5s;
 }
 
-.wechat-btn:active::before {
+.primary-btn:active::before {
   left: 100%;
 }
 
-.wechat-icon {
-  margin-right: 16rpx;
-  font-size: 40rpx;
+.primary-btn:active {
+  transform: translateY(-4rpx);
+  box-shadow: 0 16rpx 32rpx rgba(79, 110, 247, 0.3);
 }
 
-/* 隐私政策文本 */
-.privacy-text {
-  font-size: 24rpx;
-  color: #7F8C8D;
-  text-align: center;
-  line-height: 1.6;
-}
-
-.privacy-link {
+.secondary-btn {
+  width: 100%;
+  height: 110rpx;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #4F6EF7;
-  text-decoration: none;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 0 12rpx 24rpx rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2rpx solid rgba(79, 110, 247, 0.3);
+}
+
+.secondary-btn:active {
+  transform: translateY(-4rpx);
+  box-shadow: 0 16rpx 32rpx rgba(0, 0, 0, 0.15);
 }
 
 /* 底部区域 */
 .bottom-area {
   width: 100%;
   text-align: center;
+  z-index: 1;
+  margin-top: 60rpx;
 }
 
 .version-text {

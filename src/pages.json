@@ -3,7 +3,31 @@
 		{
 			"path": "pages/index/index",
 			"style": {
-				"navigationBarTitleText": "猜病大师",
+				"navigationBarTitleText": "Dr.Me",
+				"navigationBarTextStyle": "black",
+				"navigationBarBackgroundColor": "#F4F9FF"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationBarTextStyle": "black",
+				"navigationBarBackgroundColor": "#F4F9FF"
+			}
+		},
+		{
+			"path": "pages/game/game",
+			"style": {
+				"navigationBarTitleText": "诊断游戏",
+				"navigationBarTextStyle": "black",
+				"navigationBarBackgroundColor": "#F4F9FF"
+			}
+		},
+		{
+			"path": "pages/history/history",
+			"style": {
+				"navigationBarTitleText": "问诊历史",
 				"navigationBarTextStyle": "black",
 				"navigationBarBackgroundColor": "#F4F9FF"
 			}
@@ -11,7 +35,7 @@
 	],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
-		"navigationBarTitleText": "猜病大师",
+		"navigationBarTitleText": "Dr.Me",
 		"navigationBarBackgroundColor": "#F4F9FF",
 		"backgroundColor": "#F4F9FF"
 	}
