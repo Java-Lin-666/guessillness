@@ -3,14 +3,16 @@
 		{
 			"path": "pages/index/index",
 			"style": {
-				"navigationBarTitleText": "uni-app"
+				"navigationBarTitleText": "猜病大师",
+				"navigationBarTextStyle": "black",
+				"navigationBarBackgroundColor": "#F4F9FF"
 			}
 		}
 	],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
-		"navigationBarTitleText": "uni-app",
-		"navigationBarBackgroundColor": "#F8F8F8",
-		"backgroundColor": "#F8F8F8"
+		"navigationBarTitleText": "猜病大师",
+		"navigationBarBackgroundColor": "#F4F9FF",
+		"backgroundColor": "#F4F9FF"
 	}
 }
