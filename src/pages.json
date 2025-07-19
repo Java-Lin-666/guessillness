@@ -17,6 +17,14 @@
 			}
 		},
 		{
+			"path": "pages/select-major/select-major",
+			"style": {
+				"navigationBarTitleText": "选择专业",
+				"navigationBarTextStyle": "black",
+				"navigationBarBackgroundColor": "#F4F9FF"
+			}
+		},
+		{
 			"path": "pages/game/game",
 			"style": {
 				"navigationBarTitleText": "诊断游戏",

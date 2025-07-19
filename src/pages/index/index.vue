@@ -69,7 +69,7 @@ export default {
     // 开始游戏
     startGame() {
       uni.navigateTo({
-        url: '/pages/game/game'
+        url: '/pages/select-major/select-major'
       });
     },
     
